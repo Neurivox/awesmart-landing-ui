@@ -59,21 +59,27 @@ export default async function CalculatorPage({ params }: { params: Promise<Param
         }}
       />
       <Header />
-      <main className="pt-[72px]">
-        <Container className="pb-24 pt-14 sm:pt-20">
-          <nav aria-label="Breadcrumb" className="eyebrow mb-8 text-ink-2">
-            <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-2 text-ink-3">/</span> <Link href="/#calculators" className="hover:text-ink">Calculators</Link>
-          </nav>
-          <div className="flex items-end justify-between gap-10">
-            <div>
-              <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight text-balance sm:text-7xl">{def.name}</h1>
-              <p className="mt-6 max-w-2xl text-lg text-ink-2 sm:text-xl">{def.intro}</p>
+      <main>
+        <section className="relative isolate overflow-hidden bg-night pt-[76px] text-paper">
+          <div aria-hidden className="noise absolute inset-0 -z-10 opacity-[0.07]" />
+          <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-[34rem] w-[34rem] rounded-full bg-accent/45 blur-[130px]" />
+          <Container className="pb-40 pt-14 sm:pt-20">
+            <nav aria-label="Breadcrumb" className="eyebrow mb-8 text-paper/60">
+              <Link href="/" className="hover:text-paper">Home</Link> <span className="mx-2 text-paper/30">/</span> <Link href="/#calculators" className="hover:text-paper">Calculators</Link>
+            </nav>
+            <div className="flex items-end justify-between gap-10">
+              <div>
+                <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight text-balance sm:text-7xl">{def.name}</h1>
+                <p className="mt-6 max-w-2xl text-lg text-paper/70 sm:text-xl">{def.intro}</p>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(`/illustrations/calc/${def.illustration}.svg`)} alt="" width={280} height={210} className="hidden h-52 w-auto rounded-[2rem] bg-paper p-5 lg:block" />
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/illustrations/calc/${def.illustration}.svg`)} alt="" width={280} height={210} className="hidden h-52 w-auto lg:block" />
-          </div>
+          </Container>
+        </section>
 
-          <div className="mt-14 border-t border-rule pt-12">
+        <Container className="relative z-10 -mt-24 pb-24">
+          <div className="rounded-[2rem] bg-paper p-6 shadow-[0_40px_90px_-40px_rgb(11_12_46/0.55)] sm:p-10 lg:p-14">
             <Calculator slug={def.slug} />
           </div>
 

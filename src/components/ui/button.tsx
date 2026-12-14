@@ -8,6 +8,8 @@ export const buttonVariants = cva(
       variant: {
         solid: "rounded-full bg-ink text-paper hover:bg-accent",
         light: "rounded-full bg-paper text-ink hover:bg-white",
+        gold: "rounded-full bg-gold text-night shadow-[0_10px_30px_-10px_rgb(230_184_92/0.7)] hover:bg-gold-soft",
+        outlineLight: "rounded-full border border-white/30 text-paper hover:border-paper hover:bg-paper hover:text-night",
         outline: "rounded-full border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",
         link: "underline decoration-current/30 underline-offset-[6px] hover:decoration-current",
       },

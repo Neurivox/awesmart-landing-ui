@@ -5,7 +5,7 @@ import { asset } from "@/lib/assets";
 
 export function Partners() {
   return (
-    <section aria-labelledby="partners-h" className="py-20">
+    <section aria-labelledby="partners-h" className="bg-paper-2 py-20 sm:py-28">
       <Container>
         <h2 id="partners-h" className="eyebrow mb-8 text-ink-2">Our panel of fund houses, insurers and lenders</h2>
         <div className="space-y-10">

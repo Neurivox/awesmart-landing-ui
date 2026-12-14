@@ -1,0 +1,80 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pages needs these to publish the artifact.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/configure-pages@v5
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # Project sites live at <owner>.github.io/<repo>, so every URL needs that prefix.
+      # Set the repository variable SITE_URL (Settings → Secrets and variables → Actions → Variables)
+      # to your custom domain, e.g. https://www.awesmart.com, and the prefix is dropped.
+      - name: Work out site URL and base path
+        env:
+          SITE_URL_VAR: ${{ vars.SITE_URL }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          owner="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          repo="$(echo "$REPO" | tr '[:upper:]' '[:lower:]')"
+          if [ -n "$SITE_URL_VAR" ]; then
+            url="${SITE_URL_VAR%/}"; base=""
+          elif [ "$repo" = "$owner.github.io" ]; then
+            url="https://$repo"; base=""
+          else
+            url="https://$owner.github.io/$repo"; base="/$repo"
+          fi
+          echo "NEXT_PUBLIC_SITE_URL=$url" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_BASE_PATH=$base" >> "$GITHUB_ENV"
+          echo "Site URL: $url  Base path: '${base}'"
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

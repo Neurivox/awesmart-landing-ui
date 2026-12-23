@@ -16,7 +16,11 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
+    "AMFI registered mutual fund distributor",
     "financial services Bengaluru",
+    "PMS AIF SIF bonds stocks",
+    "MSME loans",
+    "overdraft facility",
     "mutual fund distributor",
     "SIP investment",
     "home loan assistance",
@@ -66,7 +70,7 @@ const org = {
   areaServed: { "@type": "Country", name: "India" },
   sameAs: [site.links.linkedin],
   employee: team.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role })),
-  makesOffer: ["Mutual fund investing", "Loan assistance", "Insurance", "Financial planning"].map((n) => ({
+  makesOffer: ["Mutual Funds", "PMS", "AIF", "SIF", "Bonds", "Stocks", "Home Loans and Balance Transfers", "Loan Against Property", "Personal and Business Loans", "MSME Loans", "Overdraft Facilities", "Insurance", "Goal Planning"].map((n) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: n },
   })),

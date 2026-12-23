@@ -16,13 +16,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Partners />
         <Services />
         <CalculatorsSection />
         <Process />
         <Team />
         <Reviews />
         <Faq />
+        <Partners />
         <Contact />
       </main>
       <Footer />

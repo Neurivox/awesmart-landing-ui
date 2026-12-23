@@ -2,9 +2,9 @@ export const site = {
   name: "Awesmart",
   legalName: "Awesmart Internet Pvt. Ltd.",
   tagline: "Let's talk money",
-  title: "Awesmart — Premium Financial Services in Bengaluru",
+  title: "Awesmart — AMFI-registered Mutual Fund Distributor | Investments, Loans & Insurance",
   description:
-    "Awesmart helps you invest in mutual funds, get the right loan and protect your family — with 30+ years of combined advisor experience, transparent guidance and 5.0★ on Google.",
+    "Awesmart is an AMFI-registered Mutual Fund Distributor in Bengaluru. Invest in Mutual Funds, PMS, AIF, SIF, Bonds and Stocks, get Home, LAP, Personal, Business and MSME Loans, protect your family with Insurance, and plan every life goal. 5.0★ on Google.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.awesmart.com",
   arn: "ARN-121789",
   email: "reachus@awesmart.com",

@@ -26,7 +26,7 @@ export function Hero() {
         <Container className="grid items-center gap-14 pb-40 pt-12 lg:grid-cols-[1.08fr_1fr] lg:pb-44 lg:pt-16">
           <div>
             <p className="eyebrow rise flex items-center gap-3 text-paper/70" style={d("0s")}>
-              <span className="h-px w-8 bg-gold" /> Premium financial services · Bengaluru
+              <span className="h-px w-8 bg-gold" /> AMFI-registered Mutual Fund Distributor
             </p>
             <h1
               className="rise mt-6 font-display text-[3.3rem] leading-[0.96] tracking-tight text-balance sm:text-7xl lg:text-[5.4rem]"
@@ -34,12 +34,15 @@ export function Hero() {
             >
               Financial advice you can <em className="text-gold-soft">understand</em>, and trust.
             </h1>
-            <p className="rise mt-7 max-w-lg text-lg leading-relaxed text-paper/70 text-pretty sm:text-xl" style={d("0.2s")}>
-              Mutual funds, loans and insurance, planned around your goals by advisors with three decades of combined experience.
+            <p className="rise mt-7 font-display text-3xl text-gold-soft sm:text-4xl" style={d("0.18s")}>
+              Investments, Loans &amp; Insurance
+            </p>
+            <p className="rise mt-4 max-w-lg text-lg leading-relaxed text-paper/70 text-pretty sm:text-xl" style={d("0.22s")}>
+              Planned around your goals by advisors with three decades of combined experience.
             </p>
             <div className="rise mt-9 flex flex-wrap items-center gap-x-8 gap-y-4" style={d("0.32s")}>
               <Button href={waLink()} variant="gold" size="lg">
-                <MessageCircle size={19} /> Talk to an advisor
+                <MessageCircle size={19} /> Talk to an expert
               </Button>
               <Button href="#calculators" variant="link" className="text-paper">
                 Try a calculator <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />

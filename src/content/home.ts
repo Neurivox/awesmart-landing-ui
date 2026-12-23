@@ -1,45 +1,165 @@
 import { asset } from "@/lib/assets";
-export interface Service {
-  id: string;
-  illustration: string;
-  title: string;
-  blurb: string;
-  points: string[];
-  cta: string;
+export interface ServiceItem {
+  name: string;
+  /** One or two plain sentences shown when the item is selected. */
+  desc: string;
+  /** Artwork shown while this item is selected, relative to /illustrations. */
+  art: string;
+  /** Optional calculator slug that fits this item. */
+  calc?: string;
 }
 
-export const services: Service[] = [
+export interface ServiceGroup {
+  id: string;
+  title: string;
+  blurb: string;
+  tone: string; // tailwind background for the card
+  items: ServiceItem[];
+}
+
+export const serviceGroups: ServiceGroup[] = [
   {
-    id: "invest",
-    illustration: "mutual-funds",
-    title: "Mutual Fund Investing",
-    blurb: "A goal-based portfolio, picked with you and tracked for you. Start with SIPs, add lump sums when you can.",
-    points: ["SIP, step-up SIP and lump sum", "Paperless onboarding", "Portfolio reports anytime"],
-    cta: "Plan my investments",
+    id: "investing",
+    title: "Investing",
+    blurb: "Build wealth across asset classes with one team, from your first SIP to alternative investments.",
+    tone: "bg-accent-soft",
+    items: [
+      {
+        name: "Mutual Funds",
+        desc: "Professionally managed funds across equity, debt and hybrid. Start with a SIP and add lump sums when you can.",
+        art: "services/mutual-funds.svg",
+        calc: "sip-calculator",
+      },
+      {
+        name: "PMS",
+        desc: "Portfolio Management Services: a stock portfolio managed individually for you, suited to larger investment amounts.",
+        art: "services/stocks.svg",
+      },
+      {
+        name: "AIF",
+        desc: "Alternative Investment Funds: private equity, credit and real-estate strategies beyond traditional funds, for experienced investors.",
+        art: "services/stocks.svg",
+      },
+      {
+        name: "SIF",
+        desc: "Specialised Investment Funds: a newer category between mutual funds and PMS, with more flexible investment strategies.",
+        art: "services/stocks.svg",
+      },
+      {
+        name: "Bonds",
+        desc: "Government and corporate bonds for regular income, and to balance the risk in the rest of your portfolio.",
+        art: "services/stocks.svg",
+      },
+      {
+        name: "Stocks",
+        desc: "Direct equity in listed companies, chosen to fit your goals, risk appetite and time horizon.",
+        art: "services/stocks.svg",
+      },
+    ],
   },
   {
     id: "loans",
-    illustration: "loans",
-    title: "Loan Assistance",
+    title: "Loans",
     blurb: "We compare offers across leading banks and NBFCs so you get the right deal, not just the first one.",
-    points: ["Home & balance transfer", "Loan against property", "Personal & business loans"],
-    cta: "Find my best loan",
+    tone: "bg-white",
+    items: [
+      {
+        name: "Home Loans & Balance Transfers",
+        desc: "Buy or build your home at a competitive rate, or move an existing loan to a lower rate and cut your EMI.",
+        art: "loans/home-loan.svg",
+        calc: "emi-calculator",
+      },
+      {
+        name: "Loan Against Property",
+        desc: "Raise funds against your residential or commercial property for large needs, usually at lower rates than unsecured loans.",
+        art: "loans/loan-against-property.svg",
+        calc: "emi-calculator",
+      },
+      {
+        name: "Personal Loans & Business Loans",
+        desc: "Quick funds for personal needs, or capital to grow your business, with offers compared across lenders.",
+        art: "loans/personal-loan.svg",
+        calc: "emi-calculator",
+      },
+      {
+        name: "MSME Loans",
+        desc: "Working-capital and growth finance for micro, small and medium enterprises, including term loans.",
+        art: "loans/business-loan.svg",
+        calc: "emi-calculator",
+      },
+      {
+        name: "Overdraft Facilities",
+        desc: "A flexible credit line against your assets or business account. Draw what you need and pay interest only on what you use.",
+        art: "services/loans.svg",
+      },
+    ],
   },
   {
     id: "insurance",
-    illustration: "insurance",
-    title: "Risk & Insurance",
+    title: "Insurance",
     blurb: "Protect the people and things that matter with cover that fits your life and your budget.",
-    points: ["Term insurance", "Health insurance", "General insurance"],
-    cta: "Protect my family",
+    tone: "bg-white",
+    items: [
+      {
+        name: "Life Insurance",
+        desc: "Term and life cover that protects your family's income and goals if you are not around.",
+        art: "insurance/life.svg",
+      },
+      {
+        name: "Health Insurance",
+        desc: "Cover for hospital and medical costs, so a health event does not drain your savings.",
+        art: "insurance/health.svg",
+      },
+      {
+        name: "General Insurance",
+        desc: "Protect your car, home, travel and business assets against loss and damage.",
+        art: "insurance/general.svg",
+      },
+    ],
   },
   {
     id: "goals",
-    illustration: "stocks",
     title: "Goal Planning",
-    blurb: "Retirement, a child's education, a wedding, an emergency fund — every goal gets a number and a plan.",
-    points: ["Retirement & wealth", "Education & wedding", "Emergency corpus"],
-    cta: "Plan a goal",
+    blurb: "Retirement, a child's education, a wedding, an emergency fund. Every goal gets a number and a plan.",
+    tone: "bg-ivory-tint",
+    items: [
+      {
+        name: "Retirement",
+        desc: "Work out the corpus you need after inflation, and the monthly SIP that builds it.",
+        art: "calc/Retirement.svg",
+        calc: "retirement-calculator",
+      },
+      {
+        name: "Child Education",
+        desc: "See what higher education will cost by the time your child gets there, and how much to save each month.",
+        art: "calc/Education.svg",
+        calc: "education-calculator",
+      },
+      {
+        name: "Wedding",
+        desc: "Spread the cost of a wedding over the years instead of taking on a loan at the end.",
+        art: "calc/Marriage.svg",
+        calc: "wedding-calculator",
+      },
+      {
+        name: "Dream Goals",
+        desc: "A house, a car, a sabbatical. Put a price and a date on it and see the monthly commitment.",
+        art: "calc/AspireBig.svg",
+        calc: "dream-goal-calculator",
+      },
+      {
+        name: "Wealth Creation",
+        desc: "Combine a lump sum with a monthly SIP and see what it could grow into over time.",
+        art: "calc/GetWealthy.svg",
+        calc: "wealth-creation-calculator",
+      },
+      {
+        name: "Emergency Fund",
+        desc: "Size the safety net for job loss or illness, and how much to set aside every month to build it.",
+        art: "calc/Emergency.svg",
+        calc: "emergency-fund-calculator",
+      },
+    ],
   },
 ];
 
@@ -133,8 +253,12 @@ export const faqs = [
     a: "No. Mutual fund investments are subject to market risks and past performance is not indicative of future returns. Our calculators show illustrations based on an assumed rate, not a promise.",
   },
   {
+    q: "What can I invest in through Awesmart?",
+    a: "Mutual Funds, PMS, AIF, SIF, Bonds and Stocks. An advisor helps you choose what fits your goals, risk appetite and time horizon.",
+  },
+  {
     q: "Which loans can Awesmart help me with?",
-    a: "We assist with home loans and balance transfers, loan against property, personal loans and business loans by comparing offers from leading banks and NBFCs.",
+    a: "Home Loans and Balance Transfers, Loan Against Property, Personal Loans and Business Loans, MSME Loans and Overdraft Facilities, by comparing offers from leading banks and NBFCs.",
   },
   {
     q: "Can you help me choose between term, health and general insurance?",

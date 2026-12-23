@@ -67,7 +67,7 @@ export function Header() {
             {site.phones[0].display}
           </a>
           <Button href={waLink()} variant={onDark ? "gold" : "solid"} className="h-11 px-6">
-            Talk to us
+            Talk to an expert
           </Button>
         </div>
 
@@ -90,7 +90,7 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <Button href={waLink()} className="mt-6">Talk to us on WhatsApp</Button>
+            <Button href={waLink()} className="mt-6">Talk to an expert</Button>
           </Container>
         </nav>
       )}
